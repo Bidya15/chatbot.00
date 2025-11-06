@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI ChatBot</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>AI Chat</h2>
+      </div>
+      <button id="newChatBtn" class="new-chat-btn">+ New Chat</button>
+      <h3>Chat History</h3>
+      <ul id="chatHistory" class="chat-history"></ul>
+    </aside>
+
+    <div class="emoji-float">✨</div>
+    <div class="emoji-float">💬</div>
+    <div class="emoji-float">🚀</div>
+
+    <div class="chat-container">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <div class="connection-status" id="connectionStatus">
+        ⚠️ Unable to connect to server. Please check your internet connection.
+      </div>
+
+      <div class="chat-header">
+        <div class="avatar">🤖</div>
+        <div class="header-info">
+          <h2>AI Assistance</h2>
+          <p>
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Connecting...</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          <div class="message-avatar">🤖</div>
+          <div class="message-content">
+            Hey there! 👋 I'm your AI assistant. How can I make your day better?
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <div class="quick-replies">
+          <button
+            class="quick-reply-btn"
+            onclick="sendQuickReply('Tell me a joke')"
+          >
+            😄 Tell me a joke
+          </button>
+          <button
+            class="quick-reply-btn"
+            onclick="sendQuickReply('What can you do?')"
+          >
+            ✨ What can you do?
+          </button>
+          <button
+            class="quick-reply-btn"
+            onclick="sendQuickReply('Inspire me')"
+          >
+            🚀 Inspire me
+          </button>
+        </div>
+
+        <div class="input-wrapper">
+          <button id="micButton" class="mic-button" title="Speak">🎤</button>
+
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Type your message..."
+            class="chat-input"
+          />
+
+          <button
+            id="speakerButton"
+            class="speaker-button"
+            title="Read Last Reply"
+          >
+            🔊
+          </button>
+          <button
+            id="toggleMode"
+            class="toggle-mode"
+            title="Toggle Conversation Mode"
+          >
+            🔁
+          </button>
+
+          <button class="send-button" id="sendButton" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+  </body>
+</html>
